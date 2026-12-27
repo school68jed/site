@@ -1,0 +1,152 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ملف الأداء الوظيفي – نجد الدغماني</title><base target="_blank"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet"><style>
+:root{--navy:#15445A;--green:#07A869;--blue:#3D7EB9;--teal:#0DA9A6;--gold:#C1B489;--gray:#C2C1C1;--ink:#1E2B33;--muted:#5E6E77;--bg:#F5F8F9;--card:#fff;--line:#DDE6EA;--orange:#E8833A}
+*{box-sizing:border-box}
+body{margin:0;background:transparent;font-family:Tajawal,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.7}
+a{color:inherit}
+.draft{background:var(--gold);color:var(--navy);text-align:center;font-weight:700;font-size:13px;padding:4px}
+header{background:linear-gradient(120deg,var(--navy),#1d5b78 55%,var(--teal));color:#fff;padding:22px 28px 0}
+.brand{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.brand h1{margin:0;font-size:26px;font-weight:800}
+.brand p{margin:2px 0 0;opacity:.85;font-size:14px}
+.brand .tag{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);padding:4px 12px;border-radius:20px;font-size:13px}
+nav{display:flex;gap:4px;margin-top:18px;overflow-x:auto}
+nav a{padding:10px 16px;text-decoration:none;font-weight:700;font-size:15px;border-radius:10px 10px 0 0;color:#e8f3f6;white-space:nowrap}
+nav a small{display:block;font-weight:500;font-size:11px;opacity:.75}
+nav a.on{background:var(--bg);color:var(--navy)}
+main{max-width:1180px;margin:0 auto;padding:18px 16px 30px}
+section{display:none}section.on{display:block}
+h2{color:var(--navy);font-size:24px;margin:0 0 4px}
+.lead{color:var(--muted);margin:0 0 20px}
+.meta{font-size:12px;color:var(--muted);margin-top:-12px;margin-bottom:18px}
+.grid{display:grid;gap:14px}
+.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.kpi .n{font-size:34px;font-weight:800;color:var(--navy);line-height:1.1}
+.kpi .l{color:var(--muted);font-size:14px}
+.kpi{border-top:4px solid var(--teal)}
+.kpi:nth-child(2){border-top-color:var(--green)}.kpi:nth-child(3){border-top-color:var(--blue)}.kpi:nth-child(4){border-top-color:var(--gold)}
+.journey{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:18px;margin:6px 0 26px}
+.step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 12px;text-decoration:none;position:relative;transition:.15s}
+.step:hover{border-color:var(--teal);transform:translateY(-2px)}
+.step b{display:block;color:var(--navy);font-size:15px}
+.step span{font-size:12px;color:var(--muted)}
+.step i{position:absolute;top:-10px;right:12px;background:var(--teal);color:#fff;font-style:normal;font-size:12px;font-weight:700;border-radius:20px;padding:0 9px}
+.step:not(:last-child):after{content:"←";position:absolute;left:-15px;top:50%;transform:translateY(-50%);color:var(--teal);font-weight:800}
+.sec-t{color:var(--navy);font-size:18px;margin:26px 0 10px;display:flex;align-items:center;gap:8px}
+.sec-t:before{content:"";width:6px;height:20px;background:var(--teal);border-radius:3px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;font-size:14px}
+th{background:var(--navy);color:#fff;font-weight:700;padding:10px;text-align:right}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:#F8FBFC}
+.pill{display:inline-block;padding:1px 10px;border-radius:20px;font-size:12px;font-weight:700}
+.l-التميز{background:#E2F6EC;color:#05804F}.l-التقدم{background:#E3EEF8;color:#2C629A}.l-الانطلاق{background:#FCEBDD;color:#B65B17}.l-التهيئة{background:#FBE3E3;color:#B32626}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.filters input,.filters select{font-family:inherit;font-size:14px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.filters input{flex:1;min-width:200px}
+.ind{cursor:pointer}.ind:hover td{background:#EEF7F7!important}
+.bar{height:8px;background:#E9EFF2;border-radius:6px;position:relative;margin-top:6px;min-width:110px}
+.bar .s{position:absolute;top:0;bottom:0;right:0;background:var(--teal);border-radius:6px}
+.bar .e{position:absolute;top:-3px;width:3px;height:14px;background:var(--navy);border-radius:2px}
+.drawer{position:fixed;inset:0;background:rgba(21,68,90,.35);display:none;z-index:9}
+.drawer.on{display:block}
+.panel{position:absolute;top:0;bottom:0;left:0;width:min(560px,94vw);background:#fff;padding:24px;overflow:auto;box-shadow:0 0 40px rgba(0,0,0,.2)}
+.panel h3{color:var(--navy);margin:4px 0 6px;font-size:19px}
+.panel .x{float:left;border:0;background:var(--bg);border-radius:8px;padding:4px 12px;font-family:inherit;cursor:pointer}
+.chain{display:flex;flex-direction:column;gap:8px;margin:14px 0}
+.chain div{border-right:3px solid var(--teal);background:#F4FAFA;padding:8px 12px;border-radius:8px}
+.chain small{color:var(--muted);display:block;font-size:12px}
+.ev{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-bottom:8px}
+.ev b{color:var(--navy)}.ev span{display:block;font-size:12px;color:var(--muted)}
+.tl{position:relative;margin-right:10px;border-right:3px solid var(--line);padding-right:22px}
+.tl .it{position:relative;margin-bottom:14px}
+.tl .it:before{content:"";position:absolute;right:-30px;top:8px;width:13px;height:13px;border-radius:50%;background:var(--teal);border:3px solid #fff;box-shadow:0 0 0 2px var(--teal)}
+.tl .d{font-weight:800;color:var(--navy);font-size:14px}
+.tl .w{font-size:14px}
+.tl .p{font-size:12px;color:var(--muted)}
+.mtg{display:grid;grid-template-columns:120px 1fr 1fr;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.mtg>div{padding:10px 12px;border-bottom:1px solid var(--line);font-size:14px}
+.mtg .h{background:var(--navy);color:#fff;font-weight:700}
+.mtg .dt{font-weight:800;color:var(--navy)}
+.prog{display:flex;align-items:center;gap:10px;margin:8px 0}
+.prog .lab{width:140px;font-weight:700;color:var(--navy);font-size:14px}
+.prog .tr{flex:1;height:14px;background:#E9EFF2;border-radius:8px;overflow:hidden}
+.prog .fl{height:100%;background:linear-gradient(90deg,var(--teal),var(--green))}
+.prog .v{width:60px;font-weight:700;font-size:14px}
+.note{background:#FFF8E6;border:1px dashed var(--gold);border-radius:10px;padding:10px 14px;font-size:13px;color:#6b5a1e;margin:12px 0}
+.swot{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.swot .card h4{margin:0 0 6px;color:var(--navy)}
+.swot .card ul{margin:0;padding-right:18px;font-size:14px}
+.swot .in{border-top:4px solid var(--blue)}.swot .out{border-top:4px solid var(--gold)}
+.docs .card{display:flex;flex-direction:column;gap:6px}
+.docs .card b{color:var(--navy)}.docs .card span{font-size:13px;color:var(--muted)}
+.btn{align-self:flex-start;background:var(--navy);color:#fff;border-radius:8px;padding:5px 14px;font-size:13px;text-decoration:none;font-weight:700}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(max-width:700px){.swot{grid-template-columns:1fr}.mtg{grid-template-columns:90px 1fr}.mtg .c3{display:none}}
+
+section{display:block}
+.hero{border-radius:18px;overflow:hidden;position:relative;margin-bottom:20px}
+.hero img{width:100%;height:340px;object-fit:cover;display:block}
+.hero .cap{position:absolute;inset:0;background:linear-gradient(to left,rgba(21,68,90,.88),rgba(21,68,90,.35) 55%,transparent);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:0 36px}
+.hero .cap h2{color:#fff;font-size:30px;margin:0}
+.hero .cap p{max-width:560px;margin:8px 0 0;font-size:17px;opacity:.95}
+.quote{background:#fff;border-right:5px solid var(--teal);border-radius:12px;padding:18px 22px;font-size:18px;color:var(--navy);margin:0 0 20px;border:1px solid var(--line);border-right-width:5px}
+.fact b{display:block;color:var(--navy);font-size:20px}.fact small{color:var(--muted);font-size:13px}
+.fact{border-top:4px solid var(--teal)}
+.num{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;counter-reset:n}
+.num .card{position:relative;padding-top:44px;counter-increment:n;font-size:16px;color:var(--ink)}
+.num .card:before{content:counter(n);position:absolute;top:12px;right:16px;width:28px;height:28px;border-radius:50%;background:var(--teal);color:#fff;font-weight:800;display:grid;place-items:center;font-size:14px}
+.num .card:nth-child(4n+2):before{background:var(--green)}.num .card:nth-child(4n+3):before{background:var(--blue)}.num .card:nth-child(4n+4):before{background:var(--gold)}
+.btn{display:inline-block;background:var(--navy);color:#fff!important;text-decoration:none;padding:8px 18px;border-radius:10px;font-weight:700;font-size:14px;margin-top:auto;align-self:flex-start}
+.btn.alt{background:var(--teal)}
+.frame{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000}
+.frame iframe{width:100%;border:0;display:block}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.person{display:flex;flex-direction:column;gap:8px}.person b{color:var(--navy);font-size:18px}.person span{color:var(--muted);font-size:14px}
+.cap .upd{display:inline-block;align-self:flex-start;width:auto;max-width:max-content;margin-top:10px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:20px;padding:5px 14px;font-size:13px;font-weight:700;backdrop-filter:blur(4px)}:root{--sh:0 1px 2px rgba(21,68,90,.05);--shh:0 14px 28px -14px rgba(21,68,90,.38)}
+body{font-feature-settings:"tnum" 1;}
+.std-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:6px}
+.std{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid var(--line,#E1E9EC);border-radius:16px 16px 16px 4px;padding:16px 18px 14px;text-decoration:none;color:#15445A;box-shadow:var(--sh);transition:transform .15s,box-shadow .15s,border-color .15s;min-height:128px}
+.std:hover,.std:focus-visible{transform:translateY(-2px);box-shadow:var(--shh);border-color:#0DA9A6;outline:none}
+.std .no{font-size:13px;font-weight:800;color:#C1B489;letter-spacing:.5px}
+.std b{font-size:15.5px;line-height:1.7;font-weight:800;flex:1}
+.std em{font-style:normal;font-size:13px;font-weight:700;color:#0DA9A6}
+.std .pill{align-self:flex-start}
+
+.ok{background:#E2F6EC;color:#05804F}.need{background:#FCEBDD;color:#B65B17}
+.roles{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.roles span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);padding:4px 12px;border-radius:20px;font-size:13px}
+header{padding-bottom:22px}
+.ev a{color:var(--blue);font-weight:700;text-decoration:none;font-size:13px}
+details{margin-top:14px}summary{cursor:pointer;color:var(--navy);font-weight:700}
+.gap{background:#FFF8E6;border:1px dashed var(--gold);border-radius:10px;padding:10px 14px;font-size:13px;color:#6b5a1e}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:10px}
+</style></head><body>
+<header><div class="brand"><div><h1>نجد الدغماني</h1><p>معلمة المهارات الرقمية · المتوسطة الثامنة والستون بجدة</p></div><span class="tag">ملف الأداء الوظيفي · العام الدراسي 1448هـ</span></div>
+<div class="roles"><span>معلمة المهارات الرقمية – الصف الثاني المتوسط</span><span>مقررة لجنة التميز</span><span>منسقة موهبة</span><span>منسقة توثيق شواهد الأداء الوظيفي</span></div></header>
+<main>
+<div class="grid g4" style="margin-bottom:22px">
+<div class="card kpi"><div class="n">11</div><div class="l">بنود تقييم الأداء الوظيفي</div></div>
+<div class="card kpi"><div class="n">17</div><div class="l">شاهد للعام 1448هـ</div></div>
+<div class="card kpi"><div class="n">5 من 11</div><div class="l">بنود فيها شواهد 1448هـ</div></div>
+<div class="card kpi"><div class="n">37</div><div class="l">شاهد في أرشيف 1447هـ</div></div>
+</div>
+<h2 class="sec-t">بنود تقييم الأداء الوظيفي</h2>
+<p class="lead">اختاري البند لعرض شواهده.</p>
+<div class="std-g" id="g"></div>
+</main>
+<div class="drawer" id="dr" onclick="if(event.target===this)cl()"><div class="panel" id="pn"></div></div>
+<footer>آخر تحديث: الأحد 17/7/1448هـ</footer>
+<script>
+const S=[{"t": "أداء الواجبات الوظيفية", "k": "duties", "n": [{"a": "قرار تكليف منسقة توثيق شواهد الأداء الوظيفي", "d": "1448هـ", "u": "https://drive.google.com/file/d/18wzRbdlzAg4vDtoG2GQwsadsUNiYsuH1/view", "x": ""}, {"a": "قرار تشكيل لجنة التميز (مقررة اللجنة)", "d": "1448هـ", "u": "https://drive.google.com/file/d/1HGpfZEUMEf_b_sSBb69QgXk-XwBwpyc8/view", "x": ""}, {"a": "محاضر اجتماعات لجنة التميز ومتابعة الخطط (توثيق المقررة)", "d": "من 2/4/1448هـ", "u": "https://drive.google.com/drive/folders/1lTPaDa332flDs9Ff3yWs_URPOK7qPWO1", "x": ""}, {"a": "الإذاعة المدرسية «بوعينا نحمي مجتمعنا» – اليوم الوطني", "d": "الفصل الأول 1448هـ", "u": "https://drive.google.com/file/d/1OVGyG5Y5GqJ8A0CT6q6vhPDPz-03Frhb/view", "x": ""}, {"a": "تسجيل المدرسة وتسمية منسقة مسابقة «التعلم عبر اللعب – سافي»", "d": "22/6/1448هـ", "u": "https://drive.google.com/file/d/11fkh3RJDNNR2gPI49reofcgtMpXrG5Qc/view", "x": "منسقة موهبة"}, {"a": "إعلان المسابقة الوطنية «التعلم عبر اللعب» للطالبات عبر منصة مدرستي", "d": "1/7/1448هـ", "u": "https://drive.google.com/file/d/1i5QdQCVKwTFsQhGfATW8QLas4PjEd7Tq/view", "x": "منسقة المسابقة"}, {"a": "إعلان أولمبياد الموهبة الوطني (نسمو – إبداع) عبر منصة مدرستي", "d": "الفصل الأول 1448هـ", "u": "https://drive.google.com/file/d/1az_0rcoNckrSwq0jZ-T_psYsr5nD2oQM/view", "x": "منسقة موهبة"}, {"a": "حملة «اكتشفي موهبتك» للتسجيل في موهبة (تصميم المدرسة)", "d": "الفصل الأول 1448هـ", "u": "https://drive.google.com/file/d/1ED9OqJRrB1LlpSqS9KVtytsKBXpVV2GN/view", "x": "منسقة موهبة"}, {"a": "إعداد موقع المدرسة الإلكتروني لشواهد خطة التحسين", "d": "1448هـ", "u": "https://sites.google.com/view/najdaldaghmani", "x": ""}, {"a": "إعداد موقع شواهد الأداء الوظيفي لمديرة المدرسة", "d": "1448هـ", "u": "https://sites.google.com/view/samaribrahim", "x": ""}], "o": [{"a": "تكليف منسقة شواهد الأداء الوظيفي", "d": "1447هـ", "u": "https://drive.google.com/file/d/1lpWyyHJXcethT07ktwgvIMz1xN7PNjle/view", "x": ""}, {"a": "التقرير الختامي لبرنامج «الأزياء السعودية»", "d": "1447هـ", "u": "https://drive.google.com/file/d/1fm_vWR1iF4cWBFyOxXATJHsW5tfT3DcB/view", "x": ""}, {"a": "تقرير يوم التأسيس 2026", "d": "1447هـ", "u": "https://drive.google.com/file/d/1EvWNT3HCLfbTz9sTnSCtg6tc2id9l3Ww/view", "x": ""}, {"a": "إذاعة «نحو فضاء سيبراني آمن»", "d": "1447هـ", "u": "https://drive.google.com/file/d/1JcBjMhGf8CLD4Rgbfx-mCgJPBhuO5GcY/view", "x": ""}, {"a": "مسار مدرسة المستقبل", "d": "1447هـ", "u": "https://drive.google.com/file/d/10_lpK3Pj1VJ4VUvYesVLJSHVDVsU8jvf/view", "x": ""}, {"a": "مسار مدرسة المستقبل (2)", "d": "1447هـ", "u": "https://drive.google.com/file/d/13AtTCawCs3qh4EZ3QegYRD887BlL0Tf6/view", "x": ""}]}, {"t": "التفاعل مع المجتمع المهني", "k": "prof", "n": [{"a": "الدورات والشهادات المهنية", "d": "", "u": "https://drive.google.com/drive/folders/1-07cVe-yrBysX4vhKN6RQDbCdXukEZyE", "x": "تشمل 1447 و1448"}], "o": [{"a": "تقرير تنفيذ ورشة «ملف الإنجاز الإلكتروني – توثيق الشواهد» (إعداد وتقديم)", "d": "4/3/1447هـ", "u": "https://drive.google.com/file/d/1Kt7kS1a8Ph8JaybAsMaHnWMLOf_ukbJx/view", "x": ""}, {"a": "دعوة ورشة «ملف الإنجاز الإلكتروني»", "d": "4/3/1447هـ", "u": "https://drive.google.com/file/d/13CBcOxJnBq64t88NBHBDjpJh6E7wHkQz/view", "x": ""}, {"a": "كشف حضور ورشة «إدارة الصف الذكي»", "d": "1447هـ", "u": "https://drive.google.com/file/d/1u5S1EznNX3daJpiBtBhZeR5iGxKROXfH/view", "x": ""}, {"a": "كشف حضور برنامج «المعلم المبدع»", "d": "1447هـ", "u": "https://drive.google.com/file/d/1NjjQBw8tXZWAuqazQ0Pk4IA-3sDSceCt/view", "x": ""}, {"a": "كشف حضور ورشة «جمالك يبدأ بصحتك»", "d": "1447هـ", "u": "https://drive.google.com/file/d/1HaBITEULCRG8jDvRN5mJufMSvMl7oois/view", "x": ""}, {"a": "جلسات المجتمعات المهنية (الذكاء الاصطناعي، رفع مستوى الطالبات، معمل الحاسب)", "d": "1447هـ", "u": "https://drive.google.com/drive/folders/1TzJmLV6jntfMbGvjsUKC-scZMkpTEzLi", "x": ""}, {"a": "تبادل الزيارات الصفية", "d": "1447هـ", "u": "https://drive.google.com/drive/folders/1jhTRsEc06FcjitGcwRavsdAclNuxMP-q", "x": ""}]}, {"t": "التفاعل مع أولياء الأمور", "k": "parents", "n": [{"a": "لقاء تعريفي لأولياء الأمور بتطبيق «مستقبلهم»", "d": "7/6/1448هـ", "u": "https://drive.google.com/file/d/18vIQDJcfMpY5c-Ac3AEHxxuYf7RNkA_U/view", "x": "مع فاطمة الشهري"}, {"a": "مجلس أولياء الأمور (3): مسابقات «موهبة» وبرامج النشاط", "d": "7/6/1448هـ", "u": "https://drive.google.com/file/d/1N_CFLEvI88BjagRk2Bxo9l0JZyFCt9fP/view", "x": "مع فاطمة الشهري وأمل الزهراني"}, {"a": "نشر «اكتشفي موهبتك» للطالبات وأولياء أمورهن عبر منصة مدرستي", "d": "الفصل الأول 1448هـ", "u": "https://drive.google.com/file/d/1ciPrlptfczY-TjIQYbCFGKJYEJqhzxNB/view", "x": ""}], "o": [{"a": "تقرير التواصل مع أولياء الأمور عبر منصة مدرستي", "d": "1447هـ", "u": "https://drive.google.com/file/d/1qhZbBfi8StscjKraXa150XgP638xyOnV/view", "x": ""}, {"a": "تواصل المعلمة مع أولياء الأمور", "d": "1447هـ", "u": "https://drive.google.com/file/d/1b2hi6fpk9c98WOn3qMNPyjVRHFdFSm-W/view", "x": ""}, {"a": "إعلانات المنصة الأسبوعية – مهارات رقمية ثاني متوسط", "d": "1447هـ", "u": "https://drive.google.com/file/d/137Y_LMLRyugZadC7KjgK99FbGmglzzoA/view", "x": ""}]}, {"t": "تنويع استراتيجيات التدريس", "k": "strat", "n": [], "o": [{"a": "استراتيجية التقويم التفاعلي المستمر بالأدوات الرقمية", "d": "1447هـ", "u": "https://drive.google.com/file/d/1lz5eNR3eRX12CcxuMImSfms87FzlbZMP/view", "x": ""}, {"a": "استراتيجية توظيف Padlet لتسليم المشاريع الرقمية", "d": "1447هـ", "u": "https://drive.google.com/file/d/1rg9YZ8kLe9mrCns3PPN4pq4v65u21OaH/view", "x": ""}]}, {"t": "تحسين نتائج المتعلمين", "k": "improve", "n": [], "o": [{"a": "الخطة الإثرائية للمتفوقات", "d": "1447هـ", "u": "https://drive.google.com/file/d/1WykoZbxRAkWheziPbtBz3I6Tt-6-g2U1/view", "x": ""}, {"a": "الخطة العلاجية", "d": "1447هـ", "u": "https://drive.google.com/file/d/1LhqD7VYPAQDNoqi_YuUa1TY7X-qqAvCQ/view", "x": ""}]}, {"t": "إعداد وتنفيذ خطة التعلم", "k": "plan", "n": [{"a": "توزيع منهج المهارات الرقمية – ثاني متوسط ف1 1448هـ (معتمد)", "d": "1448هـ", "u": "https://drive.google.com/file/d/1SsdJqDRsMNTgTTbdMuxCUSEwnl2dBh7p/view", "x": "صفحة المهارات الرقمية داخل الملف المجمّع"}], "o": [{"a": "الخطة الفصلية – مهارات رقمية ثاني متوسط", "d": "1447هـ", "u": "https://drive.google.com/file/d/1GUIyC9je8Rr-TVCyt_CQpAgklMctD7T0/view", "x": ""}, {"a": "خطة الأسبوع الحادي عشر", "d": "1447هـ", "u": "https://drive.google.com/file/d/1vFzVdGNrKDEc_-4W6q8sh_YQ4K5CGSn1/view", "x": ""}, {"a": "توزيع منهج مهارات رقمية ثاني متوسط", "d": "1447هـ", "u": "https://drive.google.com/file/d/1KblQGACga4LDjZW6BIPa5SdUQWgOJt5e/view", "x": ""}, {"a": "تقرير درس «التعامل مع المخططات البيانية»", "d": "1447هـ", "u": "https://drive.google.com/file/d/1pC246TzXlRisRBNW0uZ1tdkCFipIM0lg/view", "x": ""}, {"a": "تقرير درس «الوسائط المتعددة»", "d": "1447هـ", "u": "https://drive.google.com/file/d/1wXM8M4b5TO79NBY1lj70U3iBNyPV2Eya/view", "x": ""}, {"a": "تقرير درس «مخطط المعلومات البياني»", "d": "1447هـ", "u": "https://drive.google.com/file/d/1Q8IuxYsCX5cQZSSDiCm3zw_BDSp3eNz2/view", "x": ""}, {"a": "تقرير تفعيل درس افتراضي عن بُعد عبر منصة مدرستي", "d": "1447هـ", "u": "https://drive.google.com/file/d/14_rasIRAI8P33rxtLc4ogpAt3dncZOjK/view", "x": ""}]}, {"t": "توظيف التقنيات التعليمية", "k": "tech", "n": [{"a": "برنامج «الأمن السيبراني» ومبادرة «سفراء الأمن السيبراني» – ثاني متوسط 4", "d": "حتى 15/5/1448هـ", "u": "https://drive.google.com/file/d/1Sc-UkUaXEGjxbbb7YfSTb2AciV5J9Gb-/view", "x": "ثمانية أسابيع"}, {"a": "صفحة «رسالة إلى بطل» – حملة يامال العز (نماذج ونشر شهادات فورية)", "d": "1448هـ", "u": "https://school68jed.github.io/yamal-alezz/", "x": ""}], "o": [{"a": "تقرير برنامج «مدن المستقبل»", "d": "1447هـ", "u": "https://drive.google.com/file/d/1KwdhzzPAbnyyav2F4iCqWIT0ZWOhKAH4/view", "x": ""}, {"a": "تقرير استخدام ClassDojo", "d": "1447هـ", "u": "https://drive.google.com/file/d/128X7OVPz1lbKgWxuugldCqfW82Qbvli6/view", "x": ""}, {"a": "تقرير استخدام Padlet في مشروع الوحدة الأولى", "d": "1447هـ", "u": "https://drive.google.com/file/d/18_LAk6niItAvyKSvUmN5GM9TTqOqOoww/view", "x": ""}]}, {"t": "تهيئة البيئة التعليمية", "k": "env", "n": [], "o": [{"a": "استراتيجية المتابعة الرقمية للحضور والانضباط باستخدام ClassDojo", "d": "1447هـ", "u": "https://drive.google.com/file/d/13zHD87p_QK7SIVfsOAamy4jphY5U0l3G/view", "x": ""}]}, {"t": "الإدارة الصفية", "k": "class", "n": [], "o": [{"a": "استخدام ClassDojo في إعداد المجموعات وإدارة الفصل", "d": "1447هـ", "u": "https://drive.google.com/file/d/1yJJrSiT4Jta1aAzTNZZkwam39hmz1iMH/view", "x": ""}, {"a": "أداة لإدارة السلوك والتحفيز باستخدام ClassDojo", "d": "1447هـ", "u": "https://drive.google.com/file/d/1EqwK_sfYokdJAGzuWW9wGe2EctJVvdn9/view", "x": ""}]}, {"t": "تحليل نتائج المتعلمين", "k": "analysis", "n": [], "o": [{"a": "تقرير تحليل نتائج الاختبار القبلي والبعدي", "d": "1447هـ", "u": "https://drive.google.com/file/d/1du1mVznKKtDrPQv-xDYg5gtYiymJX6YB/view", "x": ""}, {"a": "تقرير الاختبار التشخيصي", "d": "1447هـ", "u": "https://drive.google.com/file/d/1hwQ4f0LoSoL_tPd9aGpnXzcY0KOP65U9/view", "x": ""}, {"a": "تحليل نتائج الفترة الأولى", "d": "1447هـ", "u": "https://drive.google.com/file/d/1Kx9U__5WboAEWP9LGas5oZGLXcNk8fZ9/view", "x": ""}]}, {"t": "تنويع أساليب التقويم", "k": "assess", "n": [], "o": [{"a": "استخدام ClassDojo لمتابعة الدرجات اليومية والمشاريع", "d": "1447هـ", "u": "https://drive.google.com/file/d/11RH-nD8skJOw47mzNNxWPnSuyGb34MlF/view", "x": ""}]}];
+const g=document.getElementById('g');
+S.forEach((s,i)=>{const d=document.createElement('button');d.className='std';d.onclick=()=>op(i);
+d.innerHTML=`<span class="no">البند ${String(i+1).padStart(2,'0')}</span><b>${s.t}</b><em>${[s.n.length?s.n.length+' شاهد 1448هـ':'',s.o.length?s.o.length+' في أرشيف 1447هـ':''].filter(Boolean).join(' · ')}</em><span><span class="pill ${s.n.length?'ok':'need'}">${s.n.length?'موثّق':'يحتاج شاهد 1448هـ'}</span></span>`;g.appendChild(d)});
+const ev=e=>`<div class="ev"><b>${e.a}</b><span>${e.d}${e.x?' · '+e.x:''}</span><a href="${e.u}">فتح الشاهد</a></div>`;
+function op(i){const s=S[i];document.getElementById('pn').innerHTML=`<button class="x" onclick="cl()">إغلاق</button><h3>${s.t}</h3>
+<h4 style="color:var(--teal);margin:16px 0 8px">شواهد العام 1448هـ</h4>${s.n.length?s.n.map(ev).join(''):'<div class="gap">لا توجد شواهد للعام 1448هـ في هذا البند حتى الآن.</div>'}
+${s.o.length?`<details><summary>أرشيف 1447هـ (${s.o.length})</summary><div style="margin-top:8px">${s.o.map(ev).join('')}</div></details>`:''}`;
+document.getElementById('dr').classList.add('on')}
+function cl(){document.getElementById('dr').classList.remove('on')}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')cl()});
+</script></body></html>
